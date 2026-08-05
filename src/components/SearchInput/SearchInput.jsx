@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useDebounce } from '~/hooks';
 import { searchWord } from '~/services/dictionaryService';
 
-function SearchInput() {
+function SearchInput({ onSelectWord }) {
   const [searchValue, setSearchValue] = useState('');
   const [open, setOpen] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
@@ -36,6 +36,7 @@ function SearchInput() {
     <Command className={styles.commandWrapper} shouldFilter={false}>
       <div className={styles.inputWrapper}>
         <Command.Input
+          placeholder="Search"
           value={searchValue}
           onValueChange={(value) => setSearchValue(value)}
           onFocus={() => searchValue.trim() && setOpen(true)}
@@ -65,6 +66,7 @@ function SearchInput() {
               onSelect={() => {
                 setOpen(false);
                 setSearchValue('');
+                onSelectWord(item.word);
               }}
               className={styles.item}
             >

@@ -30,7 +30,7 @@ export async function searchWord(searchItem) {
 
 export async function getWordDetail(word) {
   const db = await getDb();
-  const query = `SELECT * FROM words WHERE word = $1 LIMIT 1`;
+  const query = `SELECT * FROM av WHERE word = $1 LIMIT 1`;
   const results = await db.select(query, [word]);
   return results[0] || null;
 }
