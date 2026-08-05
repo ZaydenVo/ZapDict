@@ -1,10 +1,14 @@
 import Database from '@tauri-apps/plugin-sql';
+import { resourceDir, join } from '@tauri-apps/api/path';
 
 let dbInstance = null;
 
 async function getDb() {
   if (!dbInstance) {
-    dbInstance = await Database.load('sqlite:resources/dictionary.db');
+    const resourcePath = await resourceDir();
+    const dbPath = await join(resourcePath, 'resources', 'dictionary.db');
+
+    dbInstance = await Database.load(`sqlite:${dbPath}`);
   }
   return dbInstance;
 }

@@ -1,0 +1,122 @@
+.commandWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  font-family: inherit;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 8px 6px 16px;
+  gap: 12px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  &:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+  }
+}
+
+:global([cmdk-input]) {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1.5rem;
+  color: #0f172a;
+  padding: 6px 0;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+.searchBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 320px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.05);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 9999px;
+  }
+}
+
+.empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  user-select: none;
+
+  .word {
+    font-weight: 500;
+    color: #1e293b;
+  }
+
+  .pronounce {
+    font-size: 1.3rem;
+    color: #64748b;
+  }
+
+  &[data-selected='true'],
+  &:hover {
+    background-color: #f1f5f9;
+
+    .word {
+      color: #2563eb;
+    }
+  }
+}
