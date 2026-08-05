@@ -1,9 +1,20 @@
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { publicRoutes } from './routes';
 import MainLayout from './layouts/MainLayout/MainLayout';
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
+import { useTheme } from './Provider/ThemeProvider/ThemeProvider';
 
 function App() {
+  const { isLightMode } = useTheme();
+
+  useEffect(() => {
+    if (isLightMode) {
+      document.documentElement.classList.add('lightTheme');
+    } else {
+      document.documentElement.classList.remove('lightTheme');
+    }
+  }, [isLightMode]);
+
   return (
     <Router>
       <div className="App">
