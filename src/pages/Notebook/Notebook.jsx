@@ -4,29 +4,44 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { LayoutGrid, List } from 'lucide-react';
 import {
-  getNotebookCount,
   getNotebookList,
+  getWordDetail,
   removeWordFromNotebook,
   searchInNotebook,
 } from '~/services/dictionaryService';
-import { WordCard } from './WordCard';
+import { WordCard } from '~/components/WordCard';
+import { WordDetail } from '~/components/WordDetail';
 
 function Notebook() {
   const [viewMode, setViewMode] = useState('grid');
   const [notebookCount, setNotebookCount] = useState(0);
   const [words, setWords] = useState([]);
+  const [wordDetail, setWordDetail] = useState(null);
+
+  const fetchNotebook = async () => {
+    const response = await getNotebookList();
+
+    setWords(response);
+    setNotebookCount(response.length);
+  };
 
   useEffect(() => {
-    getNotebookList().then(setWords);
+    fetchNotebook();
   }, []);
 
-  useEffect(() => {
-    getNotebookCount().then(setNotebookCount);
-  }, [words]);
+  const handleSelect = async (word) => {
+    const response = await getWordDetail(word);
+    setWordDetail(response);
+  };
 
   const handleDelete = async (word) => {
     await removeWordFromNotebook(word);
-    setWords((prev) => prev.filter((item) => item.word !== word));
+    fetchNotebook();
+  };
+
+  const handleBack = () => {
+    setWordDetail(null);
+    fetchNotebook();
   };
 
   return (
@@ -35,9 +50,9 @@ function Notebook() {
         <div className={styles.leftBlock}>Notebook ({notebookCount})</div>
         <div className={styles.rightBlock}>
           <SearchInput
-            onSelectWord={() => console.log('selected!')}
             placeholder="Search in Notebook"
             search={searchInNotebook}
+            setWordData={setWordDetail}
           />
           <div className={styles.viewToggle}>
             <button
@@ -62,19 +77,26 @@ function Notebook() {
         </div>
       </div>
 
-      <div className={clsx(styles.content, styles[viewMode])}>
-        {words.length === 0 ? (
-          <div className={styles.empty}>No saved words in Notebook</div>
-        ) : (
-          words.map((item) => (
-            <WordCard
-              key={item.id}
-              item={item}
-              onDelete={() => handleDelete(item.word)}
-            />
-          ))
-        )}
-      </div>
+      {wordDetail ? (
+        <div className={styles.detailWrapper}>
+          <WordDetail wordData={wordDetail} onBack={handleBack} />
+        </div>
+      ) : (
+        <div className={clsx(styles.content, styles[viewMode])}>
+          {words.length === 0 ? (
+            <div className={styles.empty}>No saved words in Notebook</div>
+          ) : (
+            words.map((item) => (
+              <WordCard
+                key={item.id}
+                item={item}
+                onSelect={() => handleSelect(item.word)}
+                onDelete={() => handleDelete(item.word)}
+              />
+            ))
+          )}
+        </div>
+      )}
     </div>
   );
 }

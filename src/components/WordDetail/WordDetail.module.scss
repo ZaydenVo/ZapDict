@@ -1,0 +1,120 @@
+.actionHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: var(--item-hover-bg);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary-accent);
+    color: var(--primary-accent);
+    background-color: var(--card-bg);
+  }
+}
+
+.saveNotebookBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: var(--item-hover-bg);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary-accent);
+    color: var(--primary-accent);
+    background-color: var(--card-bg);
+  }
+
+  &.saved {
+    background-color: var(--item-active-bg);
+    color: var(--item-active-text);
+    border-color: transparent;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.dictContent {
+  color: var(--text-primary);
+  line-height: 1.6;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
+    text-transform: lowercase;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--primary-accent);
+    margin: 0 0 16px 0;
+
+    i {
+      font-style: normal;
+    }
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--item-active-text);
+    background-color: var(--item-active-bg);
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 16px 0 10px 0;
+    border-left: 4px solid var(--primary-accent);
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+    margin: 8px 0;
+
+    li {
+      margin-bottom: 8px;
+      font-weight: 500;
+
+      ul {
+        margin: 4px 0 8px 0;
+        padding-left: 16px;
+
+        li {
+          font-weight: 400;
+          color: var(--text-secondary);
+
+          i {
+            color: var(--text-secondary);
+            opacity: 0.85;
+            font-style: italic;
+          }
+        }
+      }
+    }
+  }
+}

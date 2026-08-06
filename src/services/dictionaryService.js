@@ -95,14 +95,6 @@ export async function removeWordFromNotebook(word) {
   return await db.execute(`DELETE FROM notebook WHERE word = $1`, [word]);
 }
 
-export async function getNotebookCount() {
-  const db = await getDb();
-
-  const result = await db.select(`SELECT COUNT(*) as total FROM notebook`);
-
-  return result[0]?.total || 0;
-}
-
 export async function isWordInNotebook(word) {
   const db = await getDb();
 

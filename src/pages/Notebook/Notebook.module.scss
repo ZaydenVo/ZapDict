@@ -68,17 +68,28 @@
 
 .content {
   margin-top: 15px;
+  overflow-y: auto;
 
-  &.list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 9999px;
   }
 
-  &.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
+  &:not(:has(.empty)) {
+    &.list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &.grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
   }
 }
 
@@ -87,4 +98,26 @@
   padding: 40px 0;
   color: var(--text-secondary);
   font-size: 1.4rem;
+}
+
+.detailWrapper {
+  margin-top: 12px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  padding: 24px;
+  height: 100%;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 9999px;
+  }
 }

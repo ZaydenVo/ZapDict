@@ -3,13 +3,19 @@ import styles from './SearchInput.module.scss';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
 import { useDebounce } from '~/hooks';
+import { getWordDetail } from '~/services/dictionaryService';
 
-function SearchInput({ onSelectWord, placeholder, search }) {
+function SearchInput({ placeholder, search, setWordData }) {
   const [searchValue, setSearchValue] = useState('');
   const [open, setOpen] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
 
   const searchQuery = useDebounce(searchValue, 500);
+
+  const handleSelectWord = async (word) => {
+    const response = await getWordDetail(word);
+    setWordData(response);
+  };
 
   useEffect(() => {
     if (!searchQuery.trim()) {
@@ -65,7 +71,7 @@ function SearchInput({ onSelectWord, placeholder, search }) {
               onSelect={() => {
                 setOpen(false);
                 setSearchValue('');
-                onSelectWord(item.word);
+                handleSelectWord(item.word);
               }}
               className={styles.item}
             >
