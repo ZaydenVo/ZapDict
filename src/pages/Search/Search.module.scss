@@ -4,7 +4,7 @@
   flex-direction: column;
   margin-left: 216px;
   margin-right: 10px;
-  height: 95vh;
+  height: 96vh;
 }
 
 .searchSection {
@@ -32,6 +32,43 @@
   &::-webkit-scrollbar-thumb {
     background-color: var(--border-color);
     border-radius: 9999px;
+  }
+}
+
+.actionHeader {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.saveNotebookBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: var(--item-hover-bg);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary-accent);
+    color: var(--primary-accent);
+    background-color: var(--card-bg);
+  }
+
+  &.saved {
+    background-color: var(--item-active-bg);
+    color: var(--item-active-text);
+    border-color: transparent;
+
+    &:hover {
+      opacity: 0.9;
+    }
   }
 }
 

@@ -1,16 +1,22 @@
 import { SearchInput } from '~/components/SearchInput';
 import styles from './Notebook.module.scss';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { LayoutGrid, List } from 'lucide-react';
+import { getNotebookCount } from '~/services/dictionaryService';
 
 function Notebook() {
   const [viewMode, setViewMode] = useState('grid');
+  const [notebookCount, setNotebookCount] = useState(0);
+
+  useEffect(() => {
+    setNotebookCount(getNotebookCount());
+  }, [setNotebookCount]);
 
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
-        <div className={styles.leftBlock}>Notebook (42)</div>
+        <div className={styles.leftBlock}>Notebook ({notebookCount})</div>
         <div className={styles.rightBlock}>
           <SearchInput
             onSelectWord={() => console.log('selected!')}
@@ -38,6 +44,10 @@ function Notebook() {
           </div>
         </div>
       </div>
+
+      <div className={styles.filterSection}></div>
+
+      <div className={styles.wordsSection}></div>
     </div>
   );
 }
