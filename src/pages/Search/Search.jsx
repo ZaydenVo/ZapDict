@@ -1,7 +1,7 @@
 import { SearchInput } from '~/components/SearchInput';
 import styles from './Search.module.scss';
 import { useState } from 'react';
-import { getWordDetail } from '~/services/dictionaryService';
+import { getWordDetail, searchWord } from '~/services/dictionaryService';
 
 function Search() {
   const [wordData, setWordData] = useState(null);
@@ -14,7 +14,11 @@ function Search() {
   return (
     <div className={styles.wrapper}>
       <div className={styles.searchSection}>
-        <SearchInput onSelectWord={handleSelectWord} />
+        <SearchInput
+          onSelectWord={handleSelectWord}
+          placeholder="Search"
+          search={searchWord}
+        />
       </div>
       <div className={styles.resultSection}>
         {wordData ? (

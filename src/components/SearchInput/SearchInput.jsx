@@ -3,9 +3,8 @@ import styles from './SearchInput.module.scss';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
 import { useDebounce } from '~/hooks';
-import { searchWord } from '~/services/dictionaryService';
 
-function SearchInput({ onSelectWord }) {
+function SearchInput({ onSelectWord, placeholder, search }) {
   const [searchValue, setSearchValue] = useState('');
   const [open, setOpen] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
@@ -19,7 +18,7 @@ function SearchInput({ onSelectWord }) {
     }
 
     const getResults = async () => {
-      const response = await searchWord(searchQuery);
+      const response = await search(searchQuery);
       setSuggestions(response);
       setOpen(true);
     };
@@ -36,7 +35,7 @@ function SearchInput({ onSelectWord }) {
     <Command className={styles.commandWrapper} shouldFilter={false}>
       <div className={styles.inputWrapper}>
         <Command.Input
-          placeholder="Search"
+          placeholder={placeholder}
           value={searchValue}
           onValueChange={(value) => setSearchValue(value)}
           onFocus={() => searchValue.trim() && setOpen(true)}

@@ -8,7 +8,9 @@
   text-decoration: none;
   font-weight: 500;
   font-size: 1.4rem;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 
   .icon {
     display: flex;
@@ -28,12 +30,6 @@
   }
 
   &.active {
-    background-color: #3b82f6;
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  &:global(.active) {
     background-color: var(--item-active-bg);
     color: var(--item-active-text);
     font-weight: 600;
