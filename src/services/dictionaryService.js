@@ -61,6 +61,7 @@ export async function searchInNotebook(query) {
      FROM notebook n
      JOIN av w ON n.word = w.word
      WHERE n.word LIKE $1
+     GROUP BY n.word
      ORDER BY n.created_at DESC
      LIMIT 20`,
     [`${query}%`],
@@ -74,6 +75,7 @@ export async function getNotebookList() {
     `SELECT n.id, n.word, n.note, n.created_at, w.pronounce, w.description 
      FROM notebook n
      JOIN av w ON n.word = w.word
+     GROUP BY n.word
      ORDER BY n.created_at DESC`,
   );
 }
