@@ -3,7 +3,7 @@ import styles from './SearchInput.module.scss';
 import { Command } from 'cmdk';
 import { useEffect, useState } from 'react';
 import { useDebounce } from '~/hooks';
-import { getWordDetail } from '~/services/dictionaryService';
+import { addToHistory, getWordDetail } from '~/services/dictionaryService';
 
 function SearchInput({ placeholder, search, setWordData }) {
   const [searchValue, setSearchValue] = useState('');
@@ -15,6 +15,7 @@ function SearchInput({ placeholder, search, setWordData }) {
   const handleSelectWord = async (word) => {
     const response = await getWordDetail(word);
     setWordData(response);
+    addToHistory(word);
   };
 
   useEffect(() => {

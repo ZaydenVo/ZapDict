@@ -10,12 +10,22 @@ async function getDb() {
 
     dbInstance = await Database.load(`sqlite:${dbPath}`);
 
+    // Notebook
     await dbInstance.execute(`
       CREATE TABLE IF NOT EXISTS notebook (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         word TEXT NOT NULL UNIQUE,
         note TEXT DEFAULT '',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+
+    // History
+    await dbInstance.execute(`
+      CREATE TABLE IF NOT EXISTS history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        word TEXT NOT NULL UNIQUE,
+        searched_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
     `);
   }
@@ -104,4 +114,40 @@ export async function isWordInNotebook(word) {
   );
 
   return (result[0]?.count || 0) > 0;
+}
+
+// ==========================================
+// History Service
+// ==========================================
+
+export async function addToHistory(word) {
+  if (!word) return;
+  const db = await getDb();
+  await db.execute(
+    `INSERT INTO history (word, searched_at) 
+     VALUES ($1, CURRENT_TIMESTAMP)
+     ON CONFLICT(word) DO UPDATE SET searched_at = CURRENT_TIMESTAMP`,
+    [word],
+  );
+}
+
+export async function getHistoryList() {
+  const db = await getDb();
+  return await db.select(`
+    SELECT h.id, h.word, h.searched_at, w.pronounce, w.description
+    FROM history h
+    JOIN av w ON h.word = w.word
+    GROUP BY h.word
+    ORDER BY h.searched_at DESC
+  `);
+}
+
+export async function removeFromHistory(id) {
+  const db = await getDb();
+  await db.execute(`DELETE FROM history WHERE id = $1`, [id]);
+}
+
+export async function clearAllHistory() {
+  const db = await getDb();
+  await db.execute(`DELETE FROM history`);
 }
