@@ -1,13 +1,24 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { getSettings } from '~/services/settingsService';
 
 const ThemeContext = createContext();
 
 function ThemeProvider({ children }) {
-  const [userTheme, setUserTheme] = useState(() => {
-    return localStorage.getItem('zapdict-theme') || 'light';
-  });
-
+  const [userTheme, setUserTheme] = useState('light');
   const [isLightMode, setIsLightMode] = useState(true);
+
+  useEffect(() => {
+    const getCurrentTheme = async () => {
+      try {
+        const settings = await getSettings();
+        setUserTheme(settings?.theme ?? 'light');
+      } catch (error) {
+        console.error('Error fetching theme from database: ', error);
+        setUserTheme('light');
+      }
+    };
+    getCurrentTheme();
+  }, []);
 
   useEffect(() => {
     const systemSettingQuery = window.matchMedia(
