@@ -4,7 +4,6 @@ import {
   sendNotification,
 } from '@tauri-apps/plugin-notification';
 import { getRandomNotebookWord } from './dictionaryService';
-import { getSettings } from './settingsService';
 
 let reminderTimer = null;
 

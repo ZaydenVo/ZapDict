@@ -6,9 +6,31 @@ import { useTheme } from './Provider/ThemeProvider/ThemeProvider';
 import { Toaster } from 'react-hot-toast';
 import { getSettings } from './services/settingsService';
 import { startSmartReminder } from './services/notificationService';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 
 function App() {
   const { isLightMode } = useTheme();
+
+  useEffect(() => {
+    const handleInitialWindowVisibility = async () => {
+      try {
+        const settings = await getSettings();
+        const startMinimized =
+          settings?.start_minimized === true ||
+          settings?.start_minimized === 'true';
+
+        if (!startMinimized) {
+          const appWindow = getCurrentWindow();
+          await appWindow.show();
+          await appWindow.setFocus();
+        }
+      } catch (error) {
+        console.error('Failed to handle window visibility:', error);
+      }
+    };
+
+    handleInitialWindowVisibility();
+  }, []);
 
   useEffect(() => {
     if (isLightMode) {
