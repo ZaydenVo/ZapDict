@@ -4,6 +4,8 @@ import MainLayout from './layouts/MainLayout/MainLayout';
 import { Fragment, useEffect } from 'react';
 import { useTheme } from './Provider/ThemeProvider/ThemeProvider';
 import { Toaster } from 'react-hot-toast';
+import { getSettings } from './services/settingsService';
+import { startSmartReminder } from './services/notificationService';
 
 function App() {
   const { isLightMode } = useTheme();
@@ -15,6 +17,18 @@ function App() {
       document.documentElement.classList.remove('lightTheme');
     }
   }, [isLightMode]);
+
+  useEffect(() => {
+    const initReminder = async () => {
+      const settings = await getSettings();
+      if (String(settings?.reminder_enabled) === 'true') {
+        const minutes = Number(settings.reminder_interval) || 30;
+        startSmartReminder(minutes);
+      }
+    };
+
+    initReminder();
+  }, []);
 
   return (
     <Router>

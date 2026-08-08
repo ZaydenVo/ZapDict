@@ -86,6 +86,25 @@ export async function isWordInNotebook(word) {
   return (result[0]?.count || 0) > 0;
 }
 
+export const getRandomNotebookWord = async () => {
+  const db = await getDb();
+
+  try {
+    const result = await db.select(`
+      SELECT n.word, w.pronounce, w.description 
+      FROM notebook n
+      JOIN av w ON n.word = w.word
+      GROUP BY n.word, n.id
+      ORDER BY RANDOM() 
+      LIMIT 1
+    `);
+    return result.length > 0 ? result[0] : null;
+  } catch (error) {
+    console.error('Error fetching random word: ', error);
+    return null;
+  }
+};
+
 // ==========================================
 // History Service
 // ==========================================
