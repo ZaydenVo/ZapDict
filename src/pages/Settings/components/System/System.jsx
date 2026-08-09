@@ -19,10 +19,18 @@ function System() {
 
         const settings = await getSettings();
         if (settings) {
-          const isMinimized = settings?.start_minimized === true;
+          const isMinimized =
+            settings?.start_minimized === true ||
+            settings?.start_minimized === 1 ||
+            settings?.start_minimized === 'true';
+
           setStartMinimized(isMinimized);
 
-          const dbAutoStart = settings?.auto_start === true;
+          const dbAutoStart =
+            settings?.auto_start === true ||
+            settings?.auto_start === 1 ||
+            settings?.auto_start === 'true';
+
           if (dbAutoStart !== isSystemAutostart) {
             await updateSetting('auto_start', isSystemAutostart);
           }
@@ -38,16 +46,23 @@ function System() {
   const handleToggleAutoStart = async (e) => {
     const isChecked = e.target.checked;
 
-    await setAutostart(isChecked);
+    try {
+      await setAutostart(isChecked);
 
-    const actualStatus = await checkIsAutostartEnabled();
-    setAutoStart(actualStatus);
+      const actualStatus = await checkIsAutostartEnabled();
+      setAutoStart(actualStatus);
 
-    await updateSetting('auto_start', actualStatus);
+      await updateSetting('auto_start', actualStatus);
 
-    if (!actualStatus) {
-      setStartMinimized(false);
-      await updateSetting('start_minimized', false);
+      if (!actualStatus) {
+        setStartMinimized(false);
+        await updateSetting('start_minimized', false);
+      }
+    } catch (error) {
+      console.error('Failed to update autostart settings: ', error);
+
+      const actualStatus = await checkIsAutostartEnabled();
+      setAutoStart(actualStatus);
     }
   };
 
@@ -55,7 +70,12 @@ function System() {
     const isChecked = e.target.checked;
     setStartMinimized(isChecked);
 
-    await updateSetting('start_minimized', isChecked);
+    try {
+      await updateSetting('start_minimized', isChecked);
+    } catch (error) {
+      console.error('Failed to update start_minimized: ', error);
+      setStartMinimized(!isChecked);
+    }
   };
 
   return (

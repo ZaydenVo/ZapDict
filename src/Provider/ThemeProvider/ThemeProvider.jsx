@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { getSettings } from '~/services/settingsService';
 
 const ThemeContext = createContext();
@@ -26,9 +26,9 @@ function ThemeProvider({ children }) {
     );
 
     const updateTheme = () => {
-      if (userTheme == 'light') {
+      if (userTheme === 'light') {
         setIsLightMode(true);
-      } else if (userTheme == 'dark') {
+      } else if (userTheme === 'dark') {
         setIsLightMode(false);
       } else {
         setIsLightMode(systemSettingQuery.matches);
@@ -36,7 +36,7 @@ function ThemeProvider({ children }) {
     };
     updateTheme();
 
-    if (userTheme == 'system') {
+    if (userTheme === 'system') {
       systemSettingQuery.addEventListener('change', updateTheme);
     }
 
@@ -45,10 +45,13 @@ function ThemeProvider({ children }) {
     };
   }, [userTheme]);
 
+  const value = useMemo(
+    () => ({ userTheme, setUserTheme, isLightMode }),
+    [userTheme, isLightMode],
+  );
+
   return (
-    <ThemeContext.Provider value={{ userTheme, setUserTheme, isLightMode }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 

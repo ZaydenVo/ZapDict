@@ -12,9 +12,10 @@ function App() {
   const { isLightMode } = useTheme();
 
   useEffect(() => {
-    const handleInitialWindowVisibility = async () => {
+    const initApp = async () => {
       try {
         const settings = await getSettings();
+
         const startMinimized =
           settings?.start_minimized === true ||
           settings?.start_minimized === 'true';
@@ -24,12 +25,17 @@ function App() {
           await appWindow.show();
           await appWindow.setFocus();
         }
+
+        if (String(settings?.reminder_enabled) === 'true') {
+          const minutes = Number(settings.reminder_interval) || 30;
+          startSmartReminder(minutes);
+        }
       } catch (error) {
-        console.error('Failed to handle window visibility:', error);
+        console.error('Failed to initialize app settings: ', error);
       }
     };
 
-    handleInitialWindowVisibility();
+    initApp();
   }, []);
 
   useEffect(() => {
@@ -39,18 +45,6 @@ function App() {
       document.documentElement.classList.remove('lightTheme');
     }
   }, [isLightMode]);
-
-  useEffect(() => {
-    const initReminder = async () => {
-      const settings = await getSettings();
-      if (String(settings?.reminder_enabled) === 'true') {
-        const minutes = Number(settings.reminder_interval) || 30;
-        startSmartReminder(minutes);
-      }
-    };
-
-    initReminder();
-  }, []);
 
   return (
     <Router>
@@ -95,6 +89,7 @@ function App() {
 
             return (
               <Route
+                key={route.path}
                 path={route.path}
                 element={
                   <Layout>

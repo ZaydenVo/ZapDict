@@ -24,8 +24,15 @@ function SmartReminder() {
       try {
         const settings = await getSettings();
         if (settings) {
-          setReminderEnabled(settings?.reminder_enabled);
-          setReminderInterval(settings?.reminder_interval || 30);
+          const isEnabled =
+            settings?.reminder_enabled === true ||
+            settings?.reminder_enabled === 1 ||
+            settings?.reminder_enabled === 'true';
+
+          const interval = Number(settings?.reminder_interval) || 30;
+
+          setReminderEnabled(isEnabled);
+          setReminderInterval(interval);
         }
       } catch (error) {
         console.error('Failed to fetch settings: ', error);
@@ -39,12 +46,16 @@ function SmartReminder() {
     const isChecked = e.target.checked;
     setReminderEnabled(isChecked);
 
-    await updateSetting('reminder_enabled', isChecked);
+    try {
+      await updateSetting('reminder_enabled', isChecked);
 
-    if (isChecked) {
-      startSmartReminder(reminderInterval);
-    } else {
-      stopSmartReminder();
+      if (isChecked) {
+        startSmartReminder(reminderInterval);
+      } else {
+        stopSmartReminder();
+      }
+    } catch (error) {
+      console.error('Failed to update reminder_enable: ', error);
     }
   };
 
@@ -52,10 +63,14 @@ function SmartReminder() {
     const minutes = Number(e.target.value);
     setReminderInterval(minutes);
 
-    await updateSetting('reminder_interval', minutes);
+    try {
+      await updateSetting('reminder_interval', minutes);
 
-    if (reminderEnabled) {
-      startSmartReminder(minutes);
+      if (reminderEnabled) {
+        startSmartReminder(minutes);
+      }
+    } catch (error) {
+      console.error('Failed to update reminder_interval: ', error);
     }
   };
 
