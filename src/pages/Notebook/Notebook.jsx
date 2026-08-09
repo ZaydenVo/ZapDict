@@ -11,18 +11,29 @@ import {
 } from '~/services/dictionaryService';
 import { WordCard } from '~/components/WordCard';
 import { WordDetail } from '~/components/WordDetail';
+import toast from 'react-hot-toast';
 
 function Notebook() {
   const [viewMode, setViewMode] = useState('grid');
   const [notebookCount, setNotebookCount] = useState(0);
   const [words, setWords] = useState([]);
   const [wordDetail, setWordDetail] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const fetchNotebook = async () => {
-    const response = await getNotebookList();
+    try {
+      setLoading(true);
+      const response = await getNotebookList();
+      const list = response || [];
 
-    setWords(response);
-    setNotebookCount(response.length);
+      setWords(list);
+      setNotebookCount(list.length);
+    } catch (error) {
+      console.error('Failed to fetch notebook: ', error);
+      toast.error('Could not load notebook!');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -30,13 +41,26 @@ function Notebook() {
   }, []);
 
   const handleSelect = async (word) => {
-    const response = await getWordDetail(word);
-    setWordDetail(response);
+    try {
+      const response = await getWordDetail(word);
+      setWordDetail(response);
+    } catch (error) {
+      console.error('Failed to fetch word detail: ', error);
+      toast.error('Could not load word details!');
+    }
   };
 
   const handleDelete = async (word) => {
-    await removeWordFromNotebook(word);
-    fetchNotebook();
+    try {
+      await removeWordFromNotebook(word);
+
+      setWords((prev) => prev.filter((item) => item.word !== word));
+      setNotebookCount((prev) => Math.max(0, prev - 1));
+      toast.success('Removed from Notebook!');
+    } catch (error) {
+      console.error('Failed to remove word from notebook: ', error);
+      toast.error('Could not remove word!');
+    }
   };
 
   const handleBack = () => {
@@ -81,6 +105,8 @@ function Notebook() {
         <div className={styles.detailWrapper}>
           <WordDetail wordData={wordDetail} onBack={handleBack} />
         </div>
+      ) : loading ? (
+        <div className={styles.empty}>Loading notebook...</div>
       ) : (
         <div className={clsx(styles.content, styles[viewMode])}>
           {words.length === 0 ? (
